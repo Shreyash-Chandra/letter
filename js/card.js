@@ -1,4 +1,4 @@
-/* Draws one postcard. Shared by the visitor page and the admin preview. */
+/* Draws one postcard. */
 (function () {
   "use strict";
 
@@ -53,7 +53,7 @@
       if (data.date) head.append(mark);
       scroll.append(head, el("h2", "card-title", data.title));
       if (data.subtitle) scroll.append(el("p", "card-subtitle", data.subtitle));
-      if (/^(data:image\/|https:\/\/)/.test(data.photo || "")) {
+      if (data.photo) {
         const fig = el("figure", "card-photo");
         const img = el("img");
         img.src = data.photo;

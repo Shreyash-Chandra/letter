@@ -1,7 +1,8 @@
-@font-face { font-family: "Dancing"; src: url("../fonts/dancing-script-latin-500-normal.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Parisienne"; src: url("../fonts/parisienne-latin-400-normal.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Cormorant"; src: url("../fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Cormorant"; font-style: italic; src: url("../fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2"); font-display: swap; }
+
+@font-face { font-family: "EB Garamond"; src: url("../fonts/eb-garamond-latin-400-normal.woff2") format("woff2"); font-display: swap; }
 
 :root {
   --night: #0d070c;
@@ -165,10 +166,10 @@ body.visitor { overflow: hidden; height: 100vh; height: 100dvh; }
 .postmark span { font-size: 12px; line-height: 1.1; color: var(--wine); padding: 3px; max-width: 66px; overflow-wrap: break-word; }
 .card-title { font-family: "Parisienne", cursive; font-weight: 400; font-size: clamp(28px, 8vw, 38px); line-height: 1.2; color: var(--wine); margin-top: 8px; overflow-wrap: break-word; }
 .card-subtitle { font-style: italic; font-size: 17px; margin-top: 2px; opacity: .85; }
-.card-photo { display: inline-block; margin: 16px 0 4px; padding: 8px 8px 22px; background: #fffaf0; box-shadow: 0 5px 14px rgba(60, 30, 20, .35); transform: rotate(-1.6deg); max-width: 88%; position: relative; }
+.card-photo { display: inline-block; margin: 16px 0 4px; padding: 8px 8px 22px; background: #fffaf0; box-shadow: 0 5px 14px rgba(60, 30, 20, .35); transform: rotate(-1.6deg); width: 96%; position: relative; }
 .card-photo::before { content: ""; position: absolute; top: -9px; left: 50%; width: 72px; height: 20px; margin-left: -36px; background: rgba(201, 164, 92, .45); transform: rotate(3deg); }
-.card-photo img { display: block; max-width: 100%; max-height: 240px; }
-.card-body { font-family: "Dancing", cursive; font-size: clamp(18px, 5vw, 21px); line-height: 1.6; white-space: pre-wrap; overflow-wrap: break-word; text-align: left; margin-top: 16px; }
+.card-photo img { display: block; width: 100%; height: auto; }
+.card-body { font-family: "EB Garamond", Garamond, serif; font-size: clamp(18px, 4.8vw, 20px); line-height: 1.55; white-space: pre-wrap; overflow-wrap: break-word; text-align: left; margin-top: 16px; }
 .card-sign { font-family: "Parisienne", cursive; font-size: 26px; text-align: right; margin-top: 18px; color: var(--wine); }
 
 .locked-box { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }

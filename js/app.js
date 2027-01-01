@@ -64,7 +64,6 @@
     if (state !== "open" || to < 0 || to >= letter.length) return;
     current = to;
     render();
-    refresh();
   }
 
   /* ---------- opening sequence ---------- */
@@ -119,24 +118,10 @@
   }
 
   /* ---------- content ---------- */
-  async function refresh() {
-    let fresh;
-    try { fresh = await Store.getLetter(); } catch (e) { return; }
-    fresh.forEach((data, i) => {
-      if (JSON.stringify(data) !== JSON.stringify(letter[i])) {
-        letter[i] = data;
-        Postcard.fill(cards[i], data, i);
-      }
-    });
-  }
-
-  async function load() {
-    try {
-      letter = await Store.getLetter();
-      if (!letter.length) throw new Error("empty");
-    } catch (e) {
-      hint.textContent = "The letter is delayed. Tap the envelope to try again.";
-      envelope.addEventListener("click", load, { once: true });
+  function load() {
+    letter = window.LETTERS || [];
+    if (!letter.length) {
+      hint.textContent = "The letter could not be read. Check js/letters.js.";
       return;
     }
     hint.textContent = "A letter for you… open when you're ready.";
@@ -169,8 +154,6 @@
   }, { passive: true });
 
   window.addEventListener("resize", () => { if (state !== "opening") layout(); });
-  window.addEventListener("focus", () => { if (cards.length) refresh(); });
-  window.addEventListener("storage", () => { if (cards.length) refresh(); });
 
   Flora.bloom($("#flora"));
   Flora.petals($("#petals"), window.innerWidth < 700 ? 12 : 22);
